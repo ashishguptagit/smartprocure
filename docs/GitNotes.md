@@ -21,6 +21,8 @@ Decisions
       ↓
 BusinessFlow
       ↓
+BusinessObjectDesign
+      ↓
 Roadmap
       ↓
 SessionLog
@@ -50,7 +52,7 @@ README
 |----------|-------|
 | Document Owner | Ashish Gupta |
 | Technical Review | OpenAI ChatGPT |
-| Version | 1.0 |
+| Version | v0.2 |
 | Created On | 2026-08-03 |
 | Last Updated | 2026-08-03 |
 | Status | Draft |
@@ -296,6 +298,30 @@ Commits create the project's development history and allow previous versions to 
 
 ---
 
+## Commit Message Philosophy
+
+Every commit should answer:
+
+> What changed?
+
+A good commit message is short, meaningful, and written in the present tense.
+
+Examples:
+
+- Add persistence tables
+- Create interface CDS views
+- Implement composition and association
+- Update documentation
+
+Avoid messages such as:
+
+- Changes
+- Fixed
+- Update
+- Final
+
+---
+
 > 💡 **Understanding**
 
 A commit is **not** a complete copy of the project folder.
@@ -351,6 +377,23 @@ Commit
       │
 HEAD moves here
 ```
+
+---
+
+## Milestone Tagging Strategy
+
+SmartProcure uses Git Tags to mark important project milestones.
+
+Current convention:
+
+| Tag | Meaning |
+|-----|----------|
+| v0.1 | Project Foundation |
+| v0.2 | Data Model Completed |
+
+Future milestones will follow the same pattern.
+
+Tags represent stable checkpoints in the project history.
 
 ---
 
@@ -598,6 +641,23 @@ This workflow represents the complete Git lifecycle followed during the SmartPro
 
 ---
 
+## Git Workflow Used in SmartProcure
+
+The project follows a simple workflow:
+
+1. Complete one logical milestone.
+2. Review documentation.
+3. Commit changes.
+4. Push to GitHub.
+5. Create Git Tag.
+6. Push the tag.
+
+Only then begin the next milestone.
+
+This keeps project history clean and easy to navigate.
+
+---
+
 # Key Takeaways
 
 After completing this document, the following concepts should be clearly understood:
@@ -619,7 +679,7 @@ After completing this document, the following concepts should be clearly underst
 
 | Version | Date | Description |
 |----------|------|-------------|
-| 1.0 | 2026-08-03 | Initial Git Notes created based on the SmartProcure project learning journey. |
+| v0.1 | 2026-08-03 | Initial Git Notes created based on the SmartProcure project learning journey. |
 
 ---
 

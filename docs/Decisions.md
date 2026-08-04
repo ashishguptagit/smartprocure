@@ -21,6 +21,8 @@ Decisions           ← You are here
       ↓
 BusinessFlow
       ↓
+BusinessObjectDesign
+      ↓
 Roadmap
       ↓
 SessionLog
@@ -50,7 +52,7 @@ README
 |----------|-------|
 | Document Owner | Ashish Gupta |
 | Architectural Review | OpenAI ChatGPT |
-| Version | 1.0 |
+| Version | v0.2 |
 | Created On | 2026-08-03 |
 | Last Updated | 2026-08-03 |
 | Status | Active |
@@ -139,6 +141,54 @@ Maintain separate identifiers for technical processing and business presentation
 - End users never interact with UUID.
 - Business numbering strategy can evolve without database impact.
 - Technical implementation remains independent of business requirements.
+
+---
+
+## ARCH-ADR-003 - Use Composition and Association for Parent–Child Relationship
+
+**Status:** Approved
+
+**Date:** 2026-08-04
+
+### Decision
+
+Purchase Requisition Header shall own Purchase Requisition Items using **Composition**, while Purchase Requisition Items shall maintain an **Association** back to their Header.
+
+### Reason
+
+- Composition models ownership.
+- Association enables navigation.
+- Follows SAP RAP modeling best practices.
+- Preserves clear parent–child lifecycle.
+
+### Consequence
+
+Deleting a Purchase Requisition automatically removes all related Items while still allowing child-to-parent navigation.
+
+---
+
+## ARCH-ADR-004 - Keep Interface CDS Independent from UI
+
+**Status:** Approved
+
+**Date:** 2026-08-04
+
+### Decision
+
+Interface CDS View Entities shall contain only business data modeling and semantic annotations.
+
+UI-specific annotations shall be implemented only in Projection CDS Views.
+
+### Reason
+
+- Separates business model from presentation layer.
+- Improves maintainability.
+- Enables reuse across multiple UI technologies.
+- Follows SAP RAP layered architecture.
+
+### Consequence
+
+Business logic remains independent from UI implementation, allowing the same Interface CDS to support multiple presentation layers.
 
 ---
 
@@ -240,6 +290,80 @@ Develop SmartProcure using the SAP RESTful ABAP Programming Model (RAP).
 - Development follows RAP best practices.
 - Business Objects become the foundation of the application.
 - Future enhancements align with SAP's recommended architecture.
+
+---
+
+## TECH-ADR-002 - Use CLIENT Field in Persistence Tables
+
+**Status:** Approved
+
+**Date:** 2026-08-04
+
+### Decision
+
+All persistence tables shall include the SAP client field (`CLIENT`) as part of the primary key.
+
+### Reason
+
+- Aligns with SAP standard development practices.
+- Supports client-dependent business data.
+- Ensures compatibility with enterprise SAP landscapes.
+- Follows SAP Cloud development standards.
+
+### Consequence
+
+Every persistence table will use:
+
+- CLIENT
+- UUID
+
+as the technical key.
+
+---
+
+## TECH-ADR-003 - Use UUID as Technical Key
+
+**Status:** Approved
+
+**Date:** 2026-08-04
+
+### Decision
+
+Purchase Requisitions shall use UUID as the technical identifier rather than the Purchase Requisition Number.
+
+### Reason
+
+- UUID never changes.
+- Business document numbers may change.
+- Cloud-ready design.
+- Supports distributed systems.
+
+### Consequence
+
+Business numbers remain meaningful to users while UUID uniquely identifies every Purchase Requisition internally.
+
+---
+
+## TECH-ADR-004 - Use DEC Data Types with CDS Semantic Annotations
+
+**Status:** Approved
+
+**Date:** 2026-08-04
+
+### Decision
+
+Business amounts and quantities shall use DEC data types in persistence tables while exposing their business meaning through CDS semantic annotations.
+
+### Reason
+
+- Simplifies persistence modeling.
+- Keeps the database independent of UI semantics.
+- Aligns with modern RAP development practices.
+- Improves flexibility for future enhancements.
+
+### Consequence
+
+Currency and Quantity semantics are defined within CDS View Entities rather than database tables.
 
 ---
 
@@ -402,7 +526,7 @@ The following topics have been identified for future architectural discussions a
 
 | Version | Date | Description |
 |----------|------|-------------|
-| 1.0 | 2026-08-03 | Initial Decision Log created with foundational ADRs for SmartProcure. |
+| v0.1 | 2026-08-03 | Initial Decision Log created with foundational ADRs for SmartProcure. |
 
 ---
 

@@ -23,6 +23,8 @@ Decisions
       ↓
 BusinessFlow        ← You are here
       ↓
+BusinessObjectDesign
+      ↓
 Roadmap
       ↓
 SessionLog
@@ -52,7 +54,7 @@ README
 |----------|-------|
 | Document Owner | Ashish Gupta |
 | Business Review | OpenAI ChatGPT |
-| Version | 1.0 |
+| Version | v0.2 |
 | Created On | 2026-08-03 |
 | Last Updated | 2026-08-03 |
 | Status | Draft |
@@ -527,7 +529,7 @@ The following capabilities are planned for future versions but are not part of S
 
 | Version | Date | Description |
 |----------|------|-------------|
-| 1.0 | 2026-08-03 | Initial Business Flow document created for SmartProcure Version 1. |
+| v0.1 | 2026-08-03 | Initial Business Flow document created for SmartProcure Version 1. |
 
 ---
 

@@ -21,7 +21,9 @@ Requirements
       ↓
 Decisions           
       ↓
-BusinessFlow        
+BusinessFlow
+      ↓
+BusinessObjectDesign        
       ↓
 Roadmap             
       ↓
@@ -52,10 +54,27 @@ README
 |----------|-------|
 | Document Owner | Ashish Gupta |
 | Project Review | OpenAI ChatGPT |
-| Version | 1.0 |
+| Version | v0.2 |
 | Created On | 2026-08-03 |
 | Last Updated | 2026-08-03 |
 | Status | Draft |
+
+---
+
+## Logging Guidelines
+
+This document records major development milestones completed during the SmartProcure project.
+
+The purpose of the Session Log is to provide a chronological engineering history of the project rather than a detailed implementation guide.
+
+Each session records:
+
+- Major work completed
+- Key decisions taken
+- Important learning outcomes
+- Milestone progress
+
+Minor implementation details are documented in the relevant technical documents instead.
 
 ---
 
@@ -246,7 +265,7 @@ Document the Git learning journey.
 
 | Version | Date | Description |
 |----------|------|-------------|
-| 1.0 | 2026-08-03 | Initial Session Log created. |
+| v0.1 | 2026-08-03 | Initial Session Log created. |
 
 ---
 

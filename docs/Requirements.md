@@ -21,6 +21,8 @@ Decisions
       ↓
 BusinessFlow
       ↓
+BusinessObjectDesign
+      ↓
 Roadmap
       ↓
 SessionLog
@@ -50,7 +52,7 @@ README
 |----------|-------|
 | Document Owner | Ashish Gupta |
 | Business Review | OpenAI ChatGPT |
-| Version | 1.0 |
+| Version | v0.2 |
 | Created On | 2026-08-03 |
 | Last Updated | 2026-08-03 |
 | Status | Approved |

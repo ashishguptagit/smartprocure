@@ -1,6 +1,14 @@
 # SmartProcure
 
-> Enterprise-grade Purchase Requisition Management System built using SAP BTP, ABAP Cloud (RAP), SAP Fiori Elements and modern software engineering practices.
+> Enterprise-grade Purchase Requisition Management System built using SAP BTP, ABAP Cloud (RAP), SAP Fiori Elements and GitHub.
+
+## Current Project Status
+
+**Current Version:** v0.2 (Data Model Completed)
+
+**Development Status:** Active Development 🚧
+
+**Primary Goal:** Build a production-style enterprise Purchase Requisition Management application using SAP's latest cloud development model.
 
 ---
 
@@ -14,6 +22,8 @@ Requirements
 Decisions
       ↓
 BusinessFlow
+      ↓
+BusinessObjectDesign      
       ↓
 Roadmap
       ↓
@@ -45,20 +55,32 @@ README      ← You are here
 | Project Name | SmartProcure |
 | Project Owner | Ashish Gupta |
 | Architectural Review | OpenAI ChatGPT |
-| Version | 1.0 |
+| Version | v0.2 |
 | Created On | 2026-08-03 |
 | Last Updated | 2026-08-03 |
 | Status | Active Development |
 
 ---
 
-# Project Vision
+## 📌 Project Vision
 
-SmartProcure is an enterprise-grade Purchase Requisition (PR) Management application developed to demonstrate modern SAP application development using SAP BTP, ABAP Cloud and the RESTful ABAP Programming Model (RAP).
+SmartProcure is an enterprise-grade Purchase Requisition (PR) Management System built using SAP's latest cloud-native development technologies.
 
-The project is designed not only to build a functional procurement application but also to document the complete software engineering journey—from business requirements and architectural decisions to implementation standards and user experience design.
+The objective of this project is to design and implement a production-style business application that follows SAP Clean Core principles, modern RAP architecture, and enterprise development standards.
 
-SmartProcure serves as a reference project for learning enterprise application architecture, SAP RAP development, SAP Fiori design principles and professional project documentation.
+Rather than being a simple CRUD demonstration, SmartProcure aims to simulate how real SAP applications are designed, developed, documented, versioned, and maintained in large-scale enterprise projects.
+
+The project focuses equally on:
+
+- Business-oriented solution design
+- Clean and maintainable architecture
+- RAP best practices
+- SAP BTP development
+- Professional Git workflow
+- Comprehensive project documentation
+- Long-term maintainability and extensibility
+
+Every implementation decision in this project is documented to explain not only **how** something is built, but also **why** it is built that way.
 
 ---
 
@@ -122,7 +144,7 @@ This layered architecture promotes separation of concerns, maintainability and s
 
 ---
 
-# Technology Stack
+## 🏗️ Solution Technology Stack
 
 | Layer | Technology | Purpose |
 |-------|------------|---------|
@@ -132,9 +154,9 @@ This layered architecture promotes separation of concerns, maintainability and s
 | Business Logic | ABAP Cloud | Business validations and processing |
 | Data Model | CDS View Entities | Business data modelling |
 | Persistence | SAP HANA Database Tables | Data storage |
-| Development | Eclipse ADT | Backend development |
+| Development | Eclipse ADT (ABAP Development Tools) | Backend development |
 | Source Control | Git & GitHub | Version control and collaboration |
-| Documentation | Markdown + VS Code | Project documentation |
+| Documentation | Markdown | Project documentation and knowledge management |
 
 ---
 
@@ -195,15 +217,15 @@ SmartProcure/
 │   ├── RAPNotes.md
 │   ├── Architecture.md
 │   ├── FioriNotes.md
-│   └── README.md
 │
-├── src/
-│   └── SAP Development Objects
+├── rap/
+├── ui5/
+├── scripts/
+├── exports/
 │
+└── CHANGELOG.md
 └── README.md
 ```
-
-As implementation progresses, the `src/` directory will contain all SAP development objects including CDS View Entities, Behavior Definitions, Service Definitions, Service Bindings and related artifacts.
 
 ---
 
@@ -421,6 +443,8 @@ Complete Business Lifecycle
 | RAP Knowledge Foundation | ✅ Completed |
 | Solution Architecture | ✅ Completed |
 | Fiori Design Standards | ✅ Completed |
+| Persistence Layer | ✅ Completed |
+| RAP Data Model (CDS) | ✅ Completed |
 | RAP Application Development | ⏳ Planned |
 | Fiori Application Development | ⏳ Planned |
 | Testing & Validation | ⏳ Planned |
@@ -430,17 +454,25 @@ Complete Business Lifecycle
 
 # Current Project Status
 
-SmartProcure is currently in the foundation and design phase.
+SmartProcure is currently in the **Data Model phase** of development.
 
-The project has completed:
+Completed work includes:
 
-- Business analysis.
-- Solution architecture.
-- Technical documentation.
-- Development standards.
-- SAP RAP and Fiori design foundations.
+- Business analysis
+- Solution architecture
+- Project documentation
+- SAP RAP learning foundation
+- SAP Fiori design foundation
+- Persistence Layer
+- RAP Interface CDS Data Model
 
-The next phase focuses on implementing the Purchase Requisition application using the defined architecture and development principles.
+The next phase focuses on implementing the RAP Business Object using:
+
+- Behavior Definitions
+- Behavior Implementations
+- Service Definition
+- Service Binding
+- SAP Fiori Elements
 
 ---
 
@@ -466,6 +498,8 @@ Future enhancements will be evaluated through proper business requirements and a
 **Ashish Gupta**
 
 SAP ABAP Cloud | SAP RAP | SAP BTP
+
+Building SmartProcure as a portfolio project to demonstrate enterprise-grade SAP application development using modern cloud technologies and software engineering best practices.
 
 ---
 

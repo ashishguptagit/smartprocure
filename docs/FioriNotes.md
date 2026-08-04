@@ -19,6 +19,8 @@ Decisions
       ↓
 BusinessFlow
       ↓
+BusinessObjectDesign
+      ↓
 Roadmap
       ↓
 SessionLog
@@ -48,7 +50,7 @@ README
 |----------|-------|
 | Document Owner | Ashish Gupta |
 | Architectural Review | OpenAI ChatGPT |
-| Version | 1.0 |
+| Version | v0.2 |
 | Created On | 2026-08-03 |
 | Last Updated | 2026-08-03 |
 | Status | Draft |
@@ -563,6 +565,30 @@ Guidelines:
 
 ---
 
+## Why We Chose Fiori Elements
+
+SmartProcure uses **SAP Fiori Elements** instead of Freestyle SAPUI5.
+
+### Reasons
+
+- Faster development
+- Less UI code to maintain
+- Standard SAP user experience
+- Metadata-driven UI generation
+- Native integration with RAP and OData V4
+
+### When to choose Freestyle UI5
+
+Freestyle SAPUI5 should only be used when:
+
+- Complex user interactions are required.
+- Standard Fiori Elements templates cannot satisfy business requirements.
+- Highly customized UI behavior is needed.
+
+For SmartProcure, Fiori Elements provides the best balance between development speed and enterprise standards.
+
+---
+
 # SmartProcure UI Standards Summary
 
 | UI Element | Standard |
@@ -705,11 +731,23 @@ If any item cannot be satisfied, the screen design should be reviewed before imp
 
 ---
 
+## Fiori Learning Philosophy
+
+When learning SAP Fiori, always understand:
+
+1. Why the application is generated.
+2. Which metadata controls the UI.
+3. Which RAP artifact is responsible for the behavior.
+
+A Fiori application is the result of metadata, not manually written screens.
+
+---
+
 # Revision History
 
 | Version | Date | Description |
 |----------|------|-------------|
-| 1.0 | 2026-08-03 | Initial Fiori Notes created for the SmartProcure project. |
+| v0.1 | 2026-08-03 | Initial Fiori Notes created for the SmartProcure project. |
 
 ---
 

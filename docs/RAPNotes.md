@@ -21,6 +21,8 @@ Decisions
       ↓
 BusinessFlow
       ↓
+BusinessObjectDesign
+      ↓
 Roadmap
       ↓
 SessionLog
@@ -50,7 +52,7 @@ README
 |----------|-------|
 | Document Owner | Ashish Gupta |
 | Technical Review | OpenAI ChatGPT |
-| Version | 1.0 |
+| Version | v0.2 |
 | Created On | 2026-08-03 |
 | Last Updated | 2026-08-03 |
 | Status | Draft |
@@ -571,6 +573,117 @@ CDS View Entity
         ▼
 RAP Business Object
 ```
+
+---
+
+## Why Interface CDS Exists
+
+An Interface CDS View Entity represents the business data model of the application.
+
+Its responsibility is to expose clean business entities independent of the user interface.
+
+Interface CDS should contain:
+
+- Business fields
+- Semantic annotations
+- Associations
+- Compositions
+
+Interface CDS should NOT contain:
+
+- UI annotations
+- Header Information
+- Field Groups
+- Line Item annotations
+- Identification annotations
+
+These belong to Projection CDS Views.
+
+**Think of it as:**
+
+> Interface CDS = Business Model
+
+> Projection CDS = User Interface
+
+---
+
+## Composition vs Association
+
+This is one of the most important concepts in RAP.
+
+### Composition
+
+Composition represents ownership.
+
+Example:
+
+Purchase Requisition
+    └── Purchase Requisition Items
+
+A Purchase Requisition owns its Items.
+
+If the Header is deleted,
+all Items are automatically deleted.
+
+### Association
+
+Association represents navigation.
+
+It allows one business object to reference another.
+
+Association does NOT imply ownership.
+
+Example:
+
+Purchase Requisition Item
+        ─────► Purchase Requisition Header
+
+The Item uses Association to navigate back to its Header.
+
+### Easy way to remember
+
+Composition = "owns"
+
+Association = "knows"
+
+---
+
+## Why Semantic Annotations Matter
+
+Semantic annotations tell SAP the business meaning of a field.
+
+For example:
+
+```abap
+@Semantics.amount.currencyCode: 'currency'
+total_amount
+```
+
+does not change how data is stored.
+
+Instead, it tells SAP that:
+
+- this field is an Amount
+- its Currency field is "currency"
+
+Likewise,
+
+```abap
+@Semantics.quantity.unitOfMeasure: 'unit_of_measure'
+quantity
+```
+
+tells SAP that:
+
+- this field represents Quantity
+- its Unit of Measure field is "unit_of_measure"
+
+Semantic annotations improve:
+
+- Fiori
+- OData
+- Validation
+- Formatting
 
 ---
 
@@ -1329,6 +1442,20 @@ Everything else supports it.
 
 ---
 
+# RAP Learning Summary
+
+Whenever learning a new RAP concept, always ask three questions:
+
+1. What problem does this solve?
+
+2. Why is SAP recommending this approach?
+
+3. When should I use it in a real project?
+
+Understanding the reason behind a concept is more valuable than memorizing its syntax.
+
+---
+
 # RAP Best Practices
 
 > ✅ Identify the Business Object before creating technical artifacts.
@@ -1378,7 +1505,7 @@ After completing this document, the following concepts should be clearly underst
 
 | Version | Date | Description |
 |----------|------|-------------|
-| 1.0 | 2026-08-03 | Initial RAP Notes created based on the SmartProcure learning journey. |
+| v0.1 | 2026-08-03 | Initial RAP Notes created based on the SmartProcure learning journey. |
 
 ---
 

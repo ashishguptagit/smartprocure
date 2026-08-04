@@ -21,7 +21,9 @@ Requirements
       ↓
 Decisions           
       ↓
-BusinessFlow        
+BusinessFlow
+      ↓
+BusinessObjectDesign       
       ↓
 Roadmap             ← You are here
       ↓
@@ -52,7 +54,7 @@ README
 |----------|-------|
 | Document Owner | Ashish Gupta |
 | Business Review | OpenAI ChatGPT |
-| Version | 1.0 |
+| Version | v0.2 |
 | Created On | 2026-08-03 |
 | Last Updated | 2026-08-03 |
 | Status | Draft |
@@ -105,7 +107,7 @@ Every release shall:
 
 ---
 
-# Current Release - Foundation
+# Current Release - Version 1.0 Foundation
 
 The current release establishes the core Purchase Requisition lifecycle.
 
@@ -196,7 +198,8 @@ The following capabilities have been identified as potential future enhancements
 
 | Version | Date | Description |
 |----------|------|-------------|
-| 1.0 | 2026-08-03 | Initial SmartProcure product roadmap created. |
+| v0.1 | 2026-08-03 | Initial SmartProcure product roadmap created. |
+| v0.2 | 2026-08-04 | Initial product roadmap created during the Data Model milestone. |
 
 ---
 

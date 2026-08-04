@@ -21,6 +21,8 @@ Decisions
       ↓
 BusinessFlow
       ↓
+BusinessObjectDesign
+      ↓
 Roadmap
       ↓
 SessionLog
@@ -50,7 +52,7 @@ README
 |----------|-------|
 | Document Owner | Ashish Gupta |
 | Architectural Review | OpenAI ChatGPT |
-| Version | 1.0 |
+| Version | v0.2 |
 | Created On | 2026-08-03 |
 | Last Updated | 2026-08-03 |
 | Status | Draft |
@@ -634,37 +636,46 @@ Each component represents a distinct layer within the application architecture.
 
 ---
 
-# Naming Conventions
+# Project Naming Conventions
 
-The following naming conventions shall be followed throughout the project.
+To ensure consistency across the SmartProcure solution, all technical artifacts follow a standardized naming convention.
 
-| Artifact | Example |
-|----------|---------|
-| Database Table | ZR_PR_HDR |
-| CDS View Entity | ZI_PR_HDR |
-| Projection View | ZC_PR_HDR |
-| Behavior Definition | ZI_PR_HDR |
-| Behavior Implementation | ZBP_I_PR_HDR |
-| Service Definition | ZUI_PR_SERVICE |
-| Service Binding | ZUI_PR_SERVICE_O4 |
-| Metadata Extension | ZC_PR_HDR_MDE |
-| Fiori Application | SmartProcure |
+The objective is to:
 
-These conventions provide consistency across all development artifacts.
+- Improve readability.
+- Simplify navigation within ADT.
+- Maintain consistency across all development layers.
+- Avoid naming conflicts as the project grows.
 
----
+## Naming Standards
+
+| Artifact | Naming Pattern | Example |
+|----------|----------------|---------|
+| Database Table | `ZSP_*` | `ZSP_PR_HDR` |
+| Database Table | `ZSP_*` | `ZSP_PR_ITEM` |
+| Interface CDS View Entity | `ZI_SP_*` | `ZI_SP_PR_HDR` |
+| Interface CDS View Entity | `ZI_SP_*` | `ZI_SP_PR_ITEM` |
+| Projection CDS View | `ZC_SP_*` | `ZC_SP_PR_HDR` |
+| Projection CDS View | `ZC_SP_*` | `ZC_SP_PR_ITEM` |
+| Metadata Extension | `ZC_SP_*_MDE` | `ZC_SP_PR_HDR_MDE` |
+| Metadata Extension | `ZC_SP_*_MDE` | `ZC_SP_PR_ITEM_MDE` |
+| Behavior Definition | Same as Interface CDS | `ZI_SP_PR_HDR` |
+| Behavior Definition | Same as Interface CDS | `ZI_SP_ITEM_HDR` |
+| Behavior Pool | `ZBP_I_SP_*` | `ZBP_I_SP_PR_HDR` |
+| Behavior Pool | `ZBP_I_SP_*` | `ZBP_I_SP_PR_ITEM` |
+| Service Definition | `ZSD_SP_*` | `ZSD_SP_PR` |
+| Service Binding | `ZSB_SP_*` | `ZSB_SP_PR` |
 
 # Naming Principles
 
-Object names should follow these principles:
+All SmartProcure development artifacts shall follow these principles:
 
-- Be short and meaningful.
-- Reflect the business purpose.
-- Remain consistent throughout the project.
-- Follow SAP naming standards.
-- Avoid abbreviations unless they are widely understood.
-
-Consistency is preferred over creativity.
+- Follow SAP standard naming conventions where applicable.
+- Use the `SP` project identifier for all SmartProcure-specific technical artifacts.
+- Keep technical names concise while using descriptive business labels for end-user facing objects.
+- Maintain consistency across all development layers, including persistence, CDS, RAP and services.
+- Avoid unnecessary abbreviations unless they are well understood within the SAP ecosystem.
+- Once adopted, naming conventions should remain stable to minimize future refactoring.
 
 ---
 
@@ -761,7 +772,7 @@ These principles ensure long-term maintainability and consistency.
 
 | Version | Date | Description |
 |----------|------|-------------|
-| 1.0 | 2026-08-03 | Initial Solution Architecture created for the SmartProcure project. |
+| v0.1 | 2026-08-03 | Initial Solution Architecture created for the SmartProcure project. |
 
 ---
 
