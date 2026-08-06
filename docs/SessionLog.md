@@ -54,7 +54,7 @@ README
 |----------|-------|
 | Document Owner | Ashish Gupta |
 | Project Review | OpenAI ChatGPT |
-| Version | v0.2 |
+| Version | v0.3 |
 | Created On | 2026-08-03 |
 | Last Updated | 2026-08-03 |
 | Status | Draft |
@@ -258,6 +258,54 @@ Plan the future evolution of SmartProcure.
 ### Next Session Goal
 
 Document the Git learning journey.
+
+---
+
+# Session 06
+
+**Date**
+
+2026-08-06
+
+### Objective
+
+Complete the RAP Business Object foundation and prepare SmartProcure for business logic implementation.
+
+### Activities Completed
+
+- Completed the Managed RAP Behavior Definition for Purchase Requisition Header.
+- Completed the Managed RAP Behavior Definition for Purchase Requisition Item.
+- Configured Managed UUID Numbering for Header and Item entities.
+- Configured Header-Item Composition Behavior.
+- Configured Entity-Level ETags for optimistic locking.
+- Configured Master and Dependent Locking strategy.
+- Configured Master and Dependent Authorization strategy.
+- Generated the RAP Behavior Pool (Behavior Implementation).
+- Reviewed and documented the RAP Behavior Pool architecture.
+- Documented the ETag strategy in Decisions.md.
+- Documented Optimistic Locking concepts in RAPNotes.md.
+
+### Key Decisions
+
+- SmartProcure will use **Managed RAP** instead of Unmanaged RAP.
+- SmartProcure will use **Non-Draft** initially, with Draft support planned for a future release.
+- Technical UUIDs shall be generated using RAP Managed Numbering.
+- Business-friendly Purchase Requisition Numbers shall be generated through business logic instead of RAP numbering.
+- Entity-level ETags shall be used for optimistic locking while maintaining Header consistency through RAP Determinations.
+
+### Challenges / Learnings
+
+- Understood the difference between Managed and Unmanaged RAP.
+- Understood the purpose of Behavior Definitions and Behavior Pools.
+- Learned why RAP does not generate CRUD methods for Managed Business Objects.
+- Understood the difference between framework-managed fields and business-managed fields.
+- Learned how RAP handles optimistic locking using ETags.
+- Understood why parent foreign keys must be marked as `readonly:update`.
+- Understood why UUID fields should use `numbering : managed`.
+
+### Next Session Goal
+
+Understand the RAP Request Lifecycle and begin implementing business logic using RAP Determinations.
 
 ---
 

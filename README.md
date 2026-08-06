@@ -55,7 +55,7 @@ README      ← You are here
 | Project Name | SmartProcure |
 | Project Owner | Ashish Gupta |
 | Architectural Review | OpenAI ChatGPT |
-| Version | v0.2 |
+| Version | v0.3 |
 | Created On | 2026-08-03 |
 | Last Updated | 2026-08-03 |
 | Status | Active Development |
@@ -445,7 +445,9 @@ Complete Business Lifecycle
 | Fiori Design Standards | ✅ Completed |
 | Persistence Layer | ✅ Completed |
 | RAP Data Model (CDS) | ✅ Completed |
-| RAP Application Development | ⏳ Planned |
+| RAP Foundation | ✅ Completed |
+| Business Logic (Determinations, Validations, Actions) | ⏳ Planned |
+| Service Exposure | ⏳ Planned |
 | Fiori Application Development | ⏳ Planned |
 | Testing & Validation | ⏳ Planned |
 | Version 1.0 Release | ⏳ Planned |

@@ -4,6 +4,20 @@ All notable changes to the SmartProcure project will be documented in this file.
 
 The format is inspired by Keep a Changelog.
 
+## [v0.3] - Behavior Definition Completed
+
+### Added
+
+- Created Managed RAP Behavior Definition for Purchase Requisition Header
+- Created Managed RAP Behavior Definition for Purchase Requisition Item
+- Configured Header-Item Composition Behavior
+- Implemented Managed UUID Numbering
+- Configured Entity-Level ETags
+- Configured Lock Master and Lock Dependency
+- Configured Authorization Master and Authorization Dependency
+- Generated RAP Behavior Pool
+- Finalized Business Object Behavior Design
+
 ---
 
 ## [v0.2] - Data Model Completed - 2026-08-04

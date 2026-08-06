@@ -806,6 +806,14 @@ Allowed Operations
 
 ---
 
+## Optimistic Locking using ETag
+
+- Managed RAP uses ETag for optimistic locking.
+- ETag prevents users from overwriting changes made by another user.
+- Header and Child entities can maintain independent ETags.
+- Entity-level ETags improve concurrency by allowing multiple users to edit different child records simultaneously.
+- Header ETag should be updated whenever Header-derived business data changes.
+
 > 💡 **Understanding**
 
 Think of the Behavior Definition as the rule book.

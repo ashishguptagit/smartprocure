@@ -367,6 +367,92 @@ Currency and Quantity semantics are defined within CDS View Entities rather than
 
 ---
 
+## TECH-ADR-005 - Managed RAP Implementation Model
+
+**Status:** Approved
+
+**Date:** 2026-08-05
+
+### Decision
+
+SmartProcure will be implemented using **Managed RAP**.
+
+### Reason
+
+The application is a Greenfield development built entirely on custom database tables and CDS View Entities. Managed RAP allows the framework to automatically handle persistence operations (Create, Update, Delete, Locking, Transactions and Save Sequence), allowing the implementation to focus solely on business logic such as validations, determinations and actions.
+
+### Alternatives Considered
+
+- Unmanaged RAP
+
+### Reason for Rejection
+
+Unmanaged RAP is more suitable when integrating with existing SAP business logic, legacy applications or custom persistence handling where the developer is responsible for implementing CRUD operations manually. SmartProcure does not require this level of control.
+
+### Outcome
+
+Business logic will be implemented in RAP Behavior Implementations while persistence lifecycle will be managed by the RAP framework.
+
+---
+
+## TECH-ADR-006 - Draft Enabled Business Object
+
+**Status:** Approved
+
+**Date:** 2026-08-05
+
+### Decision
+
+SmartProcure Purchase Requisition Business Object will be implemented as a **Draft-enabled** RAP application.
+
+### Reason
+
+Purchase Requisitions are document-centric business objects where users may spend significant time entering header information and multiple line items. Draft support protects users from accidental data loss caused by browser crashes, session timeouts or interrupted work, allowing unfinished Purchase Requisitions to be resumed later.
+
+### Alternatives Considered
+
+- Non-Draft Business Object
+
+### Reason for Rejection
+
+Non-Draft applications only persist data when the user explicitly saves the document. Any interruption before saving would result in complete loss of user-entered data, leading to a poor user experience for long business documents.
+
+### Outcome
+
+The RAP framework will manage draft persistence while SmartProcure benefits from an enterprise-grade document editing experience.
+
+---
+
+## TECH-ADR-007 - ETag Strategy for SmartProcure Business Object
+
+**Status:** Approved
+
+**Date:** 2026-08-05
+
+### Decision
+
+SmartProcure will implement **entity-level optimistic locking** using ETags for both the Purchase Requisition Header and Purchase Requisition Items. The Header and Item entities will each maintain their own `local_last_changed_at` field as the ETag.
+
+### Reason
+
+The Purchase Requisition consists of a Header and multiple independent Item entities. Different users may work on different Items simultaneously without creating a data conflict. Using entity-level ETags allows concurrent updates to separate Items while still protecting each individual entity from lost updates.
+
+Whenever business logic updates Header-level derived information (such as `total_amount`) because of Item changes, the Header's `local_last_changed_at` will also be updated through RAP Determinations. This ensures that Header-level optimistic locking remains accurate while still allowing safe concurrent editing of independent Item records.
+
+### Alternatives Considered
+
+- Single Header-level ETag for the entire Business Object
+
+### Reason for Rejection
+
+Using only a Header-level ETag would invalidate the entire Purchase Requisition whenever any Item changes, unnecessarily preventing multiple users from working on different Items simultaneously. This would reduce usability without providing additional business value for SmartProcure.
+
+### Outcome
+
+SmartProcure will use entity-level ETags together with RAP Determinations to maintain Header consistency and derived values while supporting safe concurrent editing of independent Purchase Requisition Items.
+
+---
+
 # Git Decisions
 
 ---

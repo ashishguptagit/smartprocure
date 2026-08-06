@@ -54,7 +54,7 @@ README
 |----------|-------|
 | Document Owner | Ashish Gupta |
 | Business Review | OpenAI ChatGPT |
-| Version | v0.2 |
+| Version | v0.3 |
 | Created On | 2026-08-03 |
 | Last Updated | 2026-08-03 |
 | Status | Draft |
@@ -200,6 +200,7 @@ The following capabilities have been identified as potential future enhancements
 |----------|------|-------------|
 | v0.1 | 2026-08-03 | Initial SmartProcure product roadmap created. |
 | v0.2 | 2026-08-04 | Initial product roadmap created during the Data Model milestone. |
+| v0.3 | 2026-08-04 | Business Object Definition |
 
 ---
 
